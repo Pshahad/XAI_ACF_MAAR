@@ -41,8 +41,8 @@ XAI_ACF_MAAR/
 ├── scripts/
 │   └── prepare_household.py         # builds the Household input file from the UCI download
 ├── Datasets/
-│   ├── Elect2.csv                   # Elec2 (used: nswdemand column)
-│   └── Tetouan_Powerconsumption.csv # not used in this manuscript
+│   └── Elect2.csv                   # Elec2 (used: nswdemand column)
+│   
 ├── results/                         # CSV tables and PDF figures from the released run
 ├── requirements.txt
 ├── LICENSE
