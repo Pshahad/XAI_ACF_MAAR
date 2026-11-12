@@ -1,0 +1,5 @@
+Configuration | scoring,Macro-F1,SD,Exact-match acc.,Labels/event,Incorrect labels/event
+A  Full framework | primary label,0.889,0.008,0.878,0.957,0.08
+B  No suppression | primary label (same priority order),0.889,0.008,0.878,0.957,0.08
+C  Full framework | label set,0.682,0.003,0.327,1.87,0.941
+D  No suppression | label set  (submitted Table 6 row),0.644,0.003,0.224,2.14,1.206

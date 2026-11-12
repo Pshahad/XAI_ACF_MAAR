@@ -1,0 +1,7 @@
+Category,Top-3 hit rate (±2 lags),SD,Median max omega
+Periodicity shift,0.829,0.028,
+Dominant lag migration,1.0,0.0,
+Memory contraction,,,0.058
+Memory expansion,,,0.058
+Correlation collapse,,,0.36
+Correlation emergence,,,0.339

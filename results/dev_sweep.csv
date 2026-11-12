@@ -1,0 +1,13 @@
+memory rule,peak rule,priority,dev macro-F1,SD
+v1,v1,A,0.724,0.017
+v1,v1,B,0.565,0.004
+v1,bonf_wn,A,0.727,0.016
+v1,bonf_wn,B,0.591,0.015
+v1,bonf_lag,A,0.756,0.015
+v1,bonf_lag,B,0.76,0.016
+v2,v1,A,0.68,0.014
+v2,v1,B,0.568,0.006
+v2,bonf_wn,A,0.68,0.014
+v2,bonf_wn,B,0.624,0.02
+v2,bonf_lag,A,0.683,0.014
+v2,bonf_lag,B,0.884,0.015

@@ -1,0 +1,15 @@
+Condition,Generator,ACF det.,ACF FA,Mean det.,Mean FA,Variance det.,Variance FA,KS det.,KS FA
+Original (Table 1),Periodicity shift,1.0,0.06,0.017,0.017,0.009,0.011,0.051,0.043
+Original (Table 1),Memory contraction,0.154,0.069,0.011,0.031,0.54,0.026,0.1,0.069
+Original (Table 1),Memory expansion,0.414,0.054,0.046,0.017,0.683,0.023,0.229,0.049
+Original (Table 1),Dominant lag migration,1.0,0.034,0.011,0.017,0.017,0.023,0.057,0.049
+Original (Table 1),Correlation collapse,0.986,0.046,0.006,0.017,0.997,0.02,0.777,0.074
+Original (Table 1),Correlation emergence,1.0,0.063,0.44,0.011,1.0,0.02,0.997,0.091
+Original (Table 1),Mean,0.759,0.054,0.089,0.019,0.541,0.02,0.369,0.062
+Variance-matched,Periodicity shift,1.0,0.06,0.017,0.017,0.009,0.011,0.051,0.043
+Variance-matched,Memory contraction,0.154,0.069,0.014,0.031,0.0,0.026,0.04,0.069
+Variance-matched,Memory expansion,0.414,0.054,0.02,0.017,0.029,0.023,0.1,0.049
+Variance-matched,Dominant lag migration,1.0,0.034,0.011,0.017,0.017,0.023,0.057,0.049
+Variance-matched,Correlation collapse,0.986,0.046,0.009,0.017,0.003,0.02,0.023,0.074
+Variance-matched,Correlation emergence,1.0,0.063,0.234,0.011,0.154,0.02,0.429,0.091
+Variance-matched,Mean,0.759,0.054,0.051,0.019,0.035,0.02,0.117,0.062

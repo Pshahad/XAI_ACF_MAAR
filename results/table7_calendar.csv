@@ -1,0 +1,5 @@
+type,Boundaries,Drifts,Drift rate
+Fri→Sat,201,12,6.0
+Sat→Sun,201,13,6.5
+Sun→Mon,201,10,5.0
+Weekday→weekday,806,35,4.3

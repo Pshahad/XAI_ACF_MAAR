@@ -1,0 +1,8 @@
+Category,End-to-end precision,End-to-end F1
+Periodicity shift,0.919,0.958
+Memory contraction,0.522,0.145
+Memory expansion,0.747,0.355
+Dominant lag migration,0.926,0.959
+Correlation collapse,0.941,0.957
+Correlation emergence,0.849,0.915
+Macro average,0.817,0.715

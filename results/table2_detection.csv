@@ -1,0 +1,8 @@
+Generator,Detection rate (change),SD,False-alarm rate (no change)
+Periodicity shift,1.0,0.0,0.06
+Memory contraction,0.154,0.051,0.069
+Memory expansion,0.414,0.104,0.054
+Dominant lag migration,1.0,0.0,0.034
+Correlation collapse,0.986,0.014,0.046
+Correlation emergence,1.0,0.0,0.063
+All,0.759,,0.054

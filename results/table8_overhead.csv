@@ -1,0 +1,7 @@
+Component,Median time (ms)
+"Base monitoring per boundary (ACF, D2, thresholds, K*)",0.631
+Lag decomposition (omega),0.005
+Taxonomy classification,0.747
+Report generation,0.017
+Full diagnosis per drift event,0.769
+Amortised diagnosis per boundary (Household drift rate),0.038

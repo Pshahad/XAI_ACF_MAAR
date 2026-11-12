@@ -1,0 +1,4 @@
+Change,Before (t 70-99),At change (t 100),Next 30 (t 101-130),After (t 131-199)
+"AR(1), phi = 0.90 -> White noise",0.1,1.0,0.011,0.048
+"White noise -> AR(1), phi = 0.90",0.178,1.0,0.489,0.063
+"AR(1), phi = 0.90 -> AR(1), phi = 0.84",0.1,0.0,0.022,0.043

@@ -1,0 +1,6 @@
+Probe features,Macro-F1,SD
+Profiles only (P),0.997,0.004
+omega and d only (W),0.974,0.01
+"omega, d and K* (W+K)",0.988,0.005
+"Profiles + omega, d and K* (P+W+K)",0.995,0.005
+"Algorithm 1 rules (profiles, no omega/K*)",0.889,0.008
