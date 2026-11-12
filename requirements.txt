@@ -1,0 +1,6 @@
+# Tested on Google Colab (Python 3, CPU runtime). No GPU is needed.
+numpy>=1.24
+pandas>=2.0
+scipy>=1.11
+matplotlib>=3.7
+scikit-learn>=1.3
