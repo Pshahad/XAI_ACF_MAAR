@@ -1,0 +1,4 @@
+Stream,evaluated,D2 = 0,log(0) in detector history (no floor),threshold not finite (no floor),threshold not finite (floor),identical decision and K*,differing boundaries
+Household (raw UCI),1376,0,0,0,0,1376,-
+Elec2,103,0,0,0,0,103,-
+Household + 6 constant days (stress test),1376,3,59,0,0,1376,-

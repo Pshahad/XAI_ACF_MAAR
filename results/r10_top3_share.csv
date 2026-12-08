@@ -1,0 +1,9 @@
+Events,n,"Top-3 share, median (IQR) %",|K*| = 0: n,|K*| = 0: median (IQR) %,|K*| >= 1: median (IQR) %
+Synthetic: Periodicity shift (detected),350,19 (17-20),3,18 (16-20),19 (17-20)
+Synthetic: Memory contraction (detected),54,14 (12-16),38,14 (11-16),14 (12-17)
+Synthetic: Memory expansion (detected),145,15 (13-19),120,15 (13-19),16 (13-19)
+Synthetic: Dominant lag migration (detected),350,60 (55-65),12,63 (56-71),60 (55-64)
+Synthetic: Correlation collapse (detected),345,71 (56-78),16,77 (76-81),69 (56-78)
+Synthetic: Correlation emergence (detected),350,67 (55-76),3,80 (77-81),67 (55-76)
+Household alerts,65,10 (8-12),60,10 (8-12),12 (8-13)
+Elec2 alerts,2,16 (15-17),2,16 (15-17),-

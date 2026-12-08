@@ -1,0 +1,25 @@
+date,raw missing minutes,legacy distinct values,legacy constant,alert on this day (legacy),alert on next day (legacy)
+2007-04-28,1419,13,False,True,False
+2007-04-29,1440,1,True,False,True
+2007-04-30,864,264,False,True,False
+2007-07-15,130,446,False,False,False
+2008-12-10,70,726,False,False,False
+2009-06-13,1410,22,False,True,False
+2009-06-14,1440,1,True,False,True
+2009-06-15,455,421,False,True,False
+2009-08-13,891,289,False,False,False
+2010-01-12,547,446,False,False,False
+2010-01-13,1440,1,True,False,False
+2010-01-14,1142,233,False,False,False
+2010-03-20,1208,115,False,False,False
+2010-03-21,819,433,False,False,False
+2010-08-17,178,413,False,False,True
+2010-08-18,1440,1,True,True,False
+2010-08-19,1440,1,True,False,False
+2010-08-20,1440,1,True,False,False
+2010-08-21,1440,1,True,False,True
+2010-08-22,1288,111,False,True,False
+2010-09-25,1204,104,False,False,True
+2010-09-26,1440,1,True,True,False
+2010-09-27,1440,1,True,False,True
+2010-09-28,1153,213,False,True,False

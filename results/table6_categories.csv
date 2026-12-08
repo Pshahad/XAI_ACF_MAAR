@@ -1,9 +1,9 @@
 Primary category,Household,Elec2
-Periodicity shift,27,0
-Memory contraction,12,1
-Memory expansion,5,1
+Periodicity shift,26,0
+Memory contraction,11,1
+Memory expansion,8,1
 Dominant lag migration,0,0
-Correlation collapse,12,0
-Correlation emergence,14,0
+Correlation collapse,8,0
+Correlation emergence,12,0
 Unclassified,0,0
-Total,70,2
+Total,65,2

@@ -1,13 +1,13 @@
 Case,Household,Elec2
-boundaries,1439,133
-evaluated boundaries,1409,103
-constant windows,9,0
-boundaries touching a constant window,7,0
-D2 = 0 exactly,4,0
-per-lag Delta_k = 0 exactly (lag-boundaries),240,0
-detector history contains log(0),62,0
+boundaries,1406,133
+evaluated boundaries,1376,103
+constant windows,0,0
+boundaries touching a constant window,0,0
+D2 = 0 exactly,0,0
+per-lag Delta_k = 0 exactly (lag-boundaries),0,0
+detector history contains log(0),0,0
 detector MAD = 0,0,0
 detector threshold not finite,0,0
 boundaries with a per-lag MAD = 0,0,0
 per-lag MAD = 0 (lag-boundaries),0,0
-alerts at a constant-window boundary,3,0
+alerts at a constant-window boundary,0,0

@@ -18,6 +18,10 @@ Copy here the files the notebook writes to `OUT_DIR` after **Runtime → Run all
 | `table6_categories.csv` | Table 13 | 14 |
 | `table7_calendar.csv` | Table 14 | 15 |
 | `lag_identification.csv` | §4.6 | 10 |
+| `r7b_floor_one_version.csv` | §4.10 (floor, one version only) | R7b |
+| `r9_legacy_vs_raw.csv`, `r9_days_only_in_legacy.csv` | §4.10 (raw vs pre-processed data) | R9 |
+| `r10_top3_share.csv` | Table 15 | R10 |
+| `household_dropped_days.csv` | §4.10 (dropped days) | 12 |
 | `r7_degenerate_audit.csv` | §4.10 | R7 |
 | `household_reports.txt` | Figure 5 text | 17 |
 | `fig_profiles.pdf` | Figure 1 | 9 |
