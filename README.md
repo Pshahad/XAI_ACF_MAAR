@@ -44,8 +44,6 @@ Results are written as CSV files and PDF figures to the folder `OUT_DIR` set in 
 XAI_ACF_MAAR/
 ├── notebooks/
 │   └── XAI_ACF_MAAR_QREI.ipynb      # full pipeline; reproduces every table and figure
-├── scripts/
-│   └── prepare_household.py         # optional: writes the cleaned Household series to CSV (not needed by the notebook)
 ├── Datasets/
 │   └── Elect2.csv                   # Elec2 (used: nswdemand column)
 ├── results/                         # CSV tables and PDF figures from the released run
