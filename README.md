@@ -5,9 +5,16 @@ Code and data for the manuscript
 > **Intrinsically Interpretable Structural Drift Diagnosis for Non-Stationary Data Streams: An Autocorrelation Decomposition Approach**
 > Shahad Palathingal and Ebin Deni Raj
 > FACTS-H Lab, Department of Computer Science and Engineering, Indian Institute of Information Technology Kottayam, Kerala, India
-> *Quality and Reliability Engineering International* — under review (manuscript QRE-26-02608, first revision)
+> *Quality and Reliability Engineering International* — under review (manuscript QRE-26-02608, second revision)
 
-**This release (`v1.1-qre-r1`) matches the revised manuscript.** One notebook reproduces every table and figure. Earlier versions of this repository described a different, earlier paper; they are superseded.
+**This release (`v1.2-qre-r2`) matches the second revision of the manuscript.** One notebook reproduces every table and figure, starting from the raw UCI file. Earlier releases are superseded.
+
+**Changes since `v1.1-qre-r1`.**
+
+1. The Household stream is built directly from the raw UCI file. v1.1 read a pre-processed copy in which missing readings had been filled, so no day was dropped; Cell R9 documents the difference.
+2. A window of constant readings now gets the zero ACF profile, as stated in Section 3.1. v1.1 tested the computed variance, which rounding can leave slightly above zero.
+3. Cell R7b compares the method with a version without the numerical floor.
+4. Each report states the share of $D^2_{\mathrm{ACF}}$ carried by the three largest lag contributions (Cell R10, Table 15).
 
 ---
 
@@ -25,8 +32,7 @@ A drift detector usually reports *that* a stream has changed. This framework als
 ## Quick start (Google Colab)
 
 1. Open `notebooks/XAI_ACF_MAAR_QREI.ipynb` in Colab.
-2. Prepare the Household data (see [Data](#data)) and set `HOUSEHOLD_PATH` in Cell 1, or set the environment variable `XAI_DATA_PATH`.
-3. **Runtime → Run all.** A full run takes about 15–20 minutes on a Colab CPU. The variance-matched experiment (Cell R1) takes about 8 minutes of this.
+2. **Runtime → Run all.** Cell 12 downloads the raw UCI Household file once (about 20 MB) and caches it; set `XAI_UCI_ZIP` to use a local copy. A full run takes about 10–20 minutes on a Colab CPU; the variance-matched experiment (Cell R1) takes most of this.
 
 Results are written as CSV files and PDF figures to the folder `OUT_DIR` set in Cell 1.
 
@@ -39,10 +45,9 @@ XAI_ACF_MAAR/
 ├── notebooks/
 │   └── XAI_ACF_MAAR_QREI.ipynb      # full pipeline; reproduces every table and figure
 ├── scripts/
-│   └── prepare_household.py         # builds the Household input file from the UCI download
+│   └── prepare_household.py         # optional: writes the cleaned Household series to CSV (not needed by the notebook)
 ├── Datasets/
 │   └── Elect2.csv                   # Elec2 (used: nswdemand column)
-│   
 ├── results/                         # CSV tables and PDF figures from the released run
 ├── requirements.txt
 ├── LICENSE
@@ -74,7 +79,9 @@ Table and figure numbers refer to the **revised** manuscript.
 | Figure 4 | Cell 16 | Household alert timeline |
 | Figure 5 | Cell 17 | Representative diagnostic reports |
 | Section 4.6 | Cell 10 | Lag identification |
-| Section 4.10 | Cells R7, R7b | Degenerate (constant) windows audit |
+| Table 15 | Cell R10 | Share of $D^2_{\mathrm{ACF}}$ carried by the three largest lags |
+| Section 4.10 | Cells R7, R7b | Degenerate (constant) windows; floor applied to one version only |
+| Section 4.10 | Cell R9 | Raw UCI file versus the pre-processed file used before v1.2 |
 
 Tables 1 and 2 contain no computed results. Cell 19 prints a summary of the headline numbers.
 
@@ -89,9 +96,9 @@ Tables 1 and 2 contain no computed results. Cell 19 prints a summary of the head
 | Taxonomy macro-F1, every event classified | 0.89 ± 0.01 |
 | End-to-end macro-F1, detected **and** correctly typed | 0.72 ± 0.02 |
 | Detection with variance matched: ACF / mean / variance / KS | 0.76 / 0.05 / 0.04 / 0.12 |
-| Diagnosis cost, amortised at the Household drift rate | 6.1% of base monitoring (Colab CPU; absolute times vary by machine) |
+| Diagnosis cost, amortised at the Household drift rate | 6.4% of base monitoring (Colab CPU; absolute times vary by machine) |
 
-On the real streams, the monitor flags 70 of 1,409 Household day boundaries (5.0%) and 2 of 103 Elec2 week boundaries (1.9%). A calendar check does not show that the alerts track weekday–weekend transitions (Fisher p = 0.23), so the real-stream study shows calibrated operation, not validated diagnoses. See the Limitations section of the manuscript.
+On the real streams, the monitor flags 65 of 1,376 Household day boundaries (4.7%) and 2 of 103 Elec2 week boundaries (1.9%). A calendar check does not show that the alerts track weekday–weekend transitions (Fisher p = 0.28), so the real-stream study shows calibrated operation, not validated diagnoses. See the Limitations section of the manuscript.
 
 ---
 
@@ -119,15 +126,8 @@ Development seeds 0–6 were used to choose the rules; held-out seeds 100–106 
 |---|---|---|
 | **Household** | Daily windows of 1,440 one-minute readings of `Global_active_power` (kW), 2006–2010 | UCI Machine Learning Repository, [dataset 235](https://archive.ics.uci.edu/dataset/235) (Hebrail and Berard, 2006) |
 | **Elec2** | Weekly windows of 336 half-hourly values of `nswdemand` (normalised to [0, 1]) | Harries (1999), *Splice-2 comparative evaluation: Electricity pricing*; distributed as [OpenML dataset 151](https://www.openml.org/d/151) (45,312 instances). `Datasets/Elect2.csv` keeps the five numeric attributes. |
-| Tetouan | Not used in this manuscript | UCI Machine Learning Repository, dataset 849 |
 
-**Preparing Household.** The raw UCI file is too large to store here. Download and unzip it, then run:
-
-```bash
-python scripts/prepare_household.py household_power_consumption.txt household_minute.csv
-```
-
-Set `HOUSEHOLD_PATH` in Cell 1 (or `XAI_DATA_PATH`) to the output file. Cell 12 should report 1,440 complete days (2006-12-17 → 2010-11-25).
+**Household.** Cell 12 reads the raw UCI file (`household_power_consumption.zip`) and builds the daily windows itself: days with more than 60 missing minutes, and the partial first and last days, are dropped, and shorter gaps are linearly interpolated. It should report 2,075,259 rows with 25,979 missing readings, and 1,416 of 1,442 calendar days kept, none of them constant. The dropped days are listed in `household_dropped_days.csv`. Cell R9 also reads the pre-processed file used before v1.2 (path `XAI_LEGACY_PATH`) if it is present, and skips the comparison otherwise.
 
 The synthetic benchmark is generated by the notebook (Cell 5); no files are needed.
 
@@ -147,7 +147,7 @@ The manuscript is under review. Until it is published, please cite this reposito
 @misc{palathingal2026structural,
   author       = {Palathingal, Shahad and Raj, Ebin Deni},
   title        = {Intrinsically Interpretable Structural Drift Diagnosis for Non-Stationary Data Streams:
-                  An Autocorrelation Decomposition Approach (code, release v1.1-qre-r1)},
+                  An Autocorrelation Decomposition Approach (code, release v1.2-qre-r2)},
   year         = {2026},
   howpublished = {\url{https://github.com/Pshahad/XAI_ACF_MAAR}},
   note         = {Manuscript under review at Quality and Reliability Engineering International}
